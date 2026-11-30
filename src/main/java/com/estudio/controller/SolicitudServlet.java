@@ -46,7 +46,11 @@ public class SolicitudServlet extends HttpServlet {
 
                 //dashboard mandando el texto del resultado
                 String mensajeCodificado = java.net.URLEncoder.encode(resultadoMatch, "UTF-8");
-                response.sendRedirect("dashboard.jsp?resultadoMatch=" + mensajeCodificado);
+                if (resultadoMatch.toLowerCase().contains("aprobada")) {
+                    response.sendRedirect("dashboard.jsp?resultadoMatch=" + mensajeCodificado);
+                } else {
+                    response.sendRedirect("buscar-grupos.jsp?resultadoMatch=" + mensajeCodificado);
+                }
             } else {
                 response.sendRedirect("buscar-grupos.jsp?error=No se pudo procesar la solicitud");
             }

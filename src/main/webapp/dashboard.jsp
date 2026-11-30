@@ -25,6 +25,14 @@
             <strong>Resultado del Matching (RF4):</strong> <%= resultadoMatch %>
         </div>
     <% } %>
+        <%
+        String mensajeExito = (String) request.getAttribute("mensajeExito");
+        if (mensajeExito != null) {
+    %>
+        <div class="mensaje-exito" role="status">
+            <strong>Éxito:</strong> <%= mensajeExito %>
+        </div>
+    <% } %>
     <p><strong>ID Usuario:</strong> <%= usuario.getIdUsuario() %></p>
     <p><strong>Nombre:</strong> <%= usuario.getNombre() %> <%= usuario.getApellido() %></p>
     <p><strong>Carrera:</strong> <%= usuario.getCarrera() %></p>

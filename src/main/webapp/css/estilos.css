@@ -423,3 +423,91 @@ p[style*="color: green"] {
     width: fit-content;
 	max-width: 100%;
 }
+
+/* Dos columnas (reuniones en grupo-detalle) */
+.dos-columnas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+@media (max-width: 800px) {
+    .dos-columnas {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Página del grupo: más ancha que el resto */
+body.pagina-ancha {
+    max-width: 1800px;
+}
+
+/* Que los formularios llenen su columna en las páginas de dos columnas */
+.dos-columnas form {
+    max-width: none;
+}
+
+/* Formulario de chat en una sola fila */
+form.form-chat {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    max-width: none;
+}
+
+form.form-chat input[type="text"] {
+    flex: 1;
+    margin: 0;
+}
+
+/* Participantes en fila */
+.asistentes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+}
+
+/* Chat: mensajes propios a la derecha, ajenos a la izquierda */
+div[style*="overflow-y"] p.msg-otro {
+    width: fit-content;
+    max-width: 75%;
+}
+
+div[style*="overflow-y"] p.msg-mio {
+    width: fit-content;
+    max-width: 75%;
+    margin-left: auto;
+    background: #E3EFE7;
+    border-left: none;
+    border-right: 3px solid var(--accent-primary);
+}
+
+/* Chat y envío de mensajes en una sola tarjeta */
+.chat-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.chat-card div[style*="overflow-y"] {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    margin-bottom: 16px;
+}
+
+.chat-card form.form-chat {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border-hairline);
+    border-radius: 0;
+    box-shadow: none;
+    padding: 16px 0 0 0;
+    margin: 0;
+}

@@ -27,6 +27,15 @@
     <h2>Listado de Grupos de Estudio</h2>
     <p>Usuario conectado: <strong><%= usuario.getNombre() %> <%= usuario.getApellido() %></strong></p>
 
+	<%
+    String resultadoMatch = request.getParameter("resultadoMatch");
+    if (resultadoMatch != null) {
+%>
+    <div class="mensaje-error" role="alert">
+        <strong>Resultado del Matching (RF4):</strong> <%= resultadoMatch %>
+    </div>
+<% } %>
+
     <table border="1" cellpadding="6" cellspacing="0">
         <tr>
             <th>ID</th>
@@ -66,7 +75,7 @@
         <%  }
            } else { %>
         <tr>
-            <td colspan="7">No hay grupos creados todavía. ¡Creá el primero desde el Dashboard!</td>
+            <td colspan="8">No hay grupos creados todavía. ¡Creá el primero desde el Dashboard!</td>
         </tr>
         <% } %>
     </table>
