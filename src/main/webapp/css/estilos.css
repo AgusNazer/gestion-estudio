@@ -440,7 +440,7 @@ p[style*="color: green"] {
 
 /* Página del grupo: más ancha que el resto */
 body.pagina-ancha {
-    max-width: 1800px;
+    max-width: 1250px;
 }
 
 /* Que los formularios llenen su columna en las páginas de dos columnas */
